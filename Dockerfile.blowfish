@@ -8,3 +8,5 @@ RUN set -eu; \
     tar xzf /tmp/blowfish.tar.gz --strip-components=1 -C /opt/hugo-themes/blowfish; \
     rm /tmp/blowfish.tar.gz; \
     printf '%s\n' "$BLOWFISH_REV" > /opt/hugo-themes/blowfish.revision
+
+RUN --mount=type=bind,source=smoke-test.sh,target=/tmp/smoke-test.sh sh /tmp/smoke-test.sh

@@ -3,18 +3,51 @@
   "customManagers": [
     {
       "customType": "regex",
-      "fileMatch": [
-        "^\\.github/workflows/.*\\.ya?ml$"
+      "managerFilePatterns": [
+        "/^\\.github/workflows/(docker-ghcr|blowfish)\\.yml$/"
       ],
       "matchStrings": [
-        "VERSION: (?<currentValue>\\d+\\.\\d+\\.\\d+)"
+        "\\n\\s*(?:VERSION|BLOG_HUGO): (?<currentValue>\\d+\\.\\d+\\.\\d+)"
       ],
       "depNameTemplate": "gohugoio/hugo",
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.*)$"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/blowfish\\.yml$/"
+      ],
+      "matchStrings": [
+        "BLOWFISH_REF: v(?<currentValue>\\d+\\.\\d+\\.\\d+)"
+      ],
+      "depNameTemplate": "nunocoracao/blowfish",
       "datasourceTemplate": "github-releases",
       "extractVersionTemplate": "^v(?<version>.*)$"
     }
   ],
   "automerge": true,
   "platformAutomerge": false,
-  "ignoreTests": false
+  "ignoreTests": false,
+  "packageRules": [
+    {
+      "matchPackageNames": [
+        "nunocoracao/blowfish",
+        "gohugoio/hugo"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": false
+    },
+    {
+      "matchPackageNames": [
+        "gohugoio/hugo"
+      ],
+      "matchFileNames": [
+        ".github/workflows/blowfish.yml"
+      ],
+      "separateMultipleMinor": true
+    }
+  ]
 }
