@@ -16,7 +16,7 @@ jobs:
       IMAGE: ghcr.io/${{ github.repository }}
       # The current Blowfish templates require an older Hugo than the generic image.
       BLOG_HUGO: 0.171.1
-      BLOWFISH_REF: v2.106.0
+      BLOWFISH_REF: v3.12.0
       BUNDLE_TAG: 1.${{ github.run_number }}.${{ github.run_attempt }}-blowfish
     steps:
       - uses: actions/checkout@v7
