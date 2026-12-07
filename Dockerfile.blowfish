@@ -1,4 +1,4 @@
-ARG BASE_IMAGE=ghcr.io/whaleyarn/hugo-deploy:0.148.2
+ARG BASE_IMAGE=ghcr.io/whaleyarn/hugo-deploy:0.171.1
 FROM ${BASE_IMAGE} AS blowfish
 
 ARG BLOWFISH_REV
